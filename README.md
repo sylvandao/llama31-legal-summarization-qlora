@@ -4,9 +4,9 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sylvandao/llama31-legal-summarization-qlora/blob/main/legal_summarization_qlora.ipynb)
 
-This project fine-tunes an 8-billion-parameter language model to rewrite a contract excerpt as one short, plain sentence, on a single 16 GB GPU.
+This project fine-tunes an 8-billion-parameter language model to rewrite a contract excerpt as one short, plain sentence, on a single 16 GB GPU. It is my solution to AI Makerspace's [LLM Engineering Challenge](https://github.com/AI-Maker-Space/LLM-Engineering-Foundations-to-SLMs-Open-Source/tree/main/00_LLME_Challenge), and the notebook follows the challenge's five tasks.
 
-![Annotated diagram of the five steps: collect examples, shrink the model, add a small layer, practise then stop, check on unseen text](assets/solution_en.png)
+![Annotated diagram of the five tasks: load a compact model, collect examples, add a small layer, practise then stop, share then compare](assets/solution_en.png)
 
 ## Results so far
 
@@ -33,7 +33,7 @@ The score to beat is the simplest baseline, which copies the first 16 words of e
 2. Choose **Runtime → Change runtime type → T4 GPU**.
 3. Choose **Runtime → Run all**. No Hugging Face token is needed.
 
-Part 1 of the notebook (data, prompt, baseline, March 2025 analysis) also runs without a GPU.
+The data, baseline and March 2025 outputs are already saved in the notebook, so you can read them without running anything.
 
 ## The March 2025 model
 
@@ -53,7 +53,7 @@ model = PeftModel.from_pretrained(
 
 | Path | Contents |
 |---|---|
-| [legal_summarization_qlora.ipynb](legal_summarization_qlora.ipynb) | The full project, explained in English and Vietnamese |
+| [legal_summarization_qlora.ipynb](legal_summarization_qlora.ipynb) | The full project in five tasks, explained in English and Vietnamese |
 | [results/](results/) | Loss values from the March 2025 run |
 | [assets/](assets/) | The solution diagram in both languages |
 | [scripts/](scripts/) | Code that generates the diagram and the notebook |
@@ -62,8 +62,9 @@ model = PeftModel.from_pretrained(
 
 - This is not legal advice. A short summary can leave out conditions that matter.
 - The dataset is small: 85 pairs from 9 documents, with only 9 test excerpts. Every test excerpt comes from a document that also appears in training, so the score covers new clauses, not new contracts.
+- Some labels are noisy. Two human summaries hold no real content. One of them, "hi.", is in the test set, so even a perfect system cannot reach a perfect score.
 - ROUGE counts shared words. It does not check whether a summary is legally accurate.
 
 ## Credits
 
-The project started from the fine-tuning challenge in AI Makerspace's [LLM Engineering: Foundations to SLMs](https://github.com/AI-Maker-Space/LLM-Engineering-Foundations-to-SLMs-Open-Source/tree/main/07_Fine-tuning) course, which set the task, base model, prompt and LoRA settings. The data is [Plain English Summarization of Contracts](https://github.com/lauramanor/legal_summarization) (Manor and Li, 2019, Apache-2.0). The base model is subject to the Llama 3.1 Community License.
+The project is based on AI Makerspace's [LLM Engineering Challenge](https://github.com/AI-Maker-Space/LLM-Engineering-Foundations-to-SLMs-Open-Source/tree/main/00_LLME_Challenge) ([original Colab](https://colab.research.google.com/drive/16oeDV8RTpn_3irlZQmZ4yXZjkW_bvxfT?usp=sharing)), which set the five-task structure, base model, prompt and LoRA settings. I added the fixed test set, baselines, ROUGE scoring, early stopping and the bilingual explanations. The data is [Plain English Summarization of Contracts](https://github.com/lauramanor/legal_summarization) (Manor and Li, 2019, Apache-2.0). The base model is subject to the Llama 3.1 Community License.

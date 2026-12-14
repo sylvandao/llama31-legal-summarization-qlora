@@ -4,9 +4,9 @@
 
 [![Mở trong Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sylvandao/llama31-legal-summarization-qlora/blob/main/legal_summarization_qlora.ipynb)
 
-Dự án này tinh chỉnh một mô hình ngôn ngữ 8 tỷ tham số để viết lại một đoạn hợp đồng thành một câu ngắn, dễ hiểu, chỉ với một GPU 16 GB.
+Dự án này tinh chỉnh một mô hình ngôn ngữ 8 tỷ tham số để viết lại một đoạn hợp đồng thành một câu ngắn, dễ hiểu, chỉ với một GPU 16 GB. Đây là lời giải của tôi cho [LLM Engineering Challenge](https://github.com/AI-Maker-Space/LLM-Engineering-Foundations-to-SLMs-Open-Source/tree/main/00_LLME_Challenge) của AI Makerspace, và notebook đi theo năm nhiệm vụ của đề bài.
 
-![Sơ đồ có chú thích gồm năm bước: thu thập ví dụ, nén mô hình, gắn thêm lớp nhỏ, luyện tập rồi dừng, kiểm tra văn bản mới](assets/solution_vi.png)
+![Sơ đồ có chú thích gồm năm nhiệm vụ: nạp mô hình đã nén, thu thập ví dụ, gắn thêm lớp nhỏ, luyện tập rồi dừng, chia sẻ rồi so sánh](assets/solution_vi.png)
 
 ## Kết quả hiện tại
 
@@ -33,7 +33,7 @@ Mô hình đạt mức tốt nhất sau khoảng 10% quá trình. Sau đó nó h
 2. Chọn **Runtime → Change runtime type → T4 GPU**.
 3. Chọn **Runtime → Run all**. Không cần token Hugging Face.
 
-Phần 1 của notebook (dữ liệu, prompt, baseline, phân tích lần chạy tháng 3/2025) chạy được mà không cần GPU.
+Kết quả phần dữ liệu, baseline và lần chạy tháng 3/2025 đã được lưu sẵn trong notebook, bạn có thể đọc mà không cần chạy.
 
 ## Mô hình tháng 3/2025
 
@@ -53,7 +53,7 @@ model = PeftModel.from_pretrained(
 
 | Đường dẫn | Nội dung |
 |---|---|
-| [legal_summarization_qlora.ipynb](legal_summarization_qlora.ipynb) | Toàn bộ dự án, giải thích bằng tiếng Anh và tiếng Việt |
+| [legal_summarization_qlora.ipynb](legal_summarization_qlora.ipynb) | Toàn bộ dự án theo năm nhiệm vụ, giải thích bằng tiếng Anh và tiếng Việt |
 | [results/](results/) | Giá trị loss của lần chạy tháng 3/2025 |
 | [assets/](assets/) | Sơ đồ giải pháp bằng hai ngôn ngữ |
 | [scripts/](scripts/) | Mã tạo sơ đồ và notebook |
@@ -62,8 +62,9 @@ model = PeftModel.from_pretrained(
 
 - Đây không phải tư vấn pháp lý. Bản tóm tắt ngắn có thể bỏ sót điều kiện quan trọng.
 - Dữ liệu nhỏ: 85 cặp từ 9 tài liệu, chỉ có 9 đoạn để kiểm tra. Mọi đoạn kiểm tra đều đến từ tài liệu cũng xuất hiện trong tập huấn luyện, nên điểm số phản ánh điều khoản mới, không phải hợp đồng mới.
+- Một số nhãn bị nhiễu. Hai bản tóm tắt của con người không có nội dung thực. Một trong số đó, "hi.", nằm trong tập test, nên ngay cả hệ thống hoàn hảo cũng không thể đạt điểm tối đa.
 - ROUGE đếm số từ trùng nhau, không kiểm tra tính chính xác về mặt pháp lý.
 
 ## Ghi nhận nguồn
 
-Dự án bắt đầu từ bài thử thách fine-tuning trong khóa [LLM Engineering: Foundations to SLMs](https://github.com/AI-Maker-Space/LLM-Engineering-Foundations-to-SLMs-Open-Source/tree/main/07_Fine-tuning) của AI Makerspace, nơi đưa ra đề bài, mô hình gốc, prompt và cấu hình LoRA. Dữ liệu là [Plain English Summarization of Contracts](https://github.com/lauramanor/legal_summarization) (Manor và Li, 2019, Apache-2.0). Mô hình gốc tuân theo Llama 3.1 Community License.
+Dự án dựa trên [LLM Engineering Challenge](https://github.com/AI-Maker-Space/LLM-Engineering-Foundations-to-SLMs-Open-Source/tree/main/00_LLME_Challenge) của AI Makerspace ([Colab gốc](https://colab.research.google.com/drive/16oeDV8RTpn_3irlZQmZ4yXZjkW_bvxfT?usp=sharing)), nơi đưa ra cấu trúc năm nhiệm vụ, mô hình gốc, prompt và cấu hình LoRA. Tôi bổ sung tập test cố định, các baseline, chấm điểm ROUGE, early stopping và phần giải thích song ngữ. Dữ liệu là [Plain English Summarization of Contracts](https://github.com/lauramanor/legal_summarization) (Manor và Li, 2019, Apache-2.0). Mô hình gốc tuân theo Llama 3.1 Community License.
