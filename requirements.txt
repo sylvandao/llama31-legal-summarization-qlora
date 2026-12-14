@@ -1,0 +1,11 @@
+# Versions the code was tested with. Colab already includes everything except trl, bitsandbytes and rouge-score.
+torch==2.14.1
+transformers==5.24.1
+trl==1.20.0
+peft==0.22.0
+accelerate==1.16.0
+datasets==5.0.1
+bitsandbytes==0.51.0
+rouge-score==0.1.2
+matplotlib==3.10.0
+pandas==2.2.3
